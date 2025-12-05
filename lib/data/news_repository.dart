@@ -6,7 +6,10 @@ class NewsRepository {
 
   NewsRepository(this._api);
 
-  Future<List<Article>> getTopHeadlines() {
-    return _api.fetchTopHeadlines();
+  Future<List<Article>> getTopHeadlines({
+    String? category,
+    String? query,
+  }) {
+    return _api.fetchTopHeadlines(category: category, query: query);
   }
 }

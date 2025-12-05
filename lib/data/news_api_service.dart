@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-
 import '../core/constants.dart';
 import 'models/article.dart';
 
@@ -9,9 +8,14 @@ class NewsApiService {
 
   NewsApiService({http.Client? client}) : _client = client ?? http.Client();
 
-  Future<List<Article>> fetchTopHeadlines() async {
+  Future<List<Article>> fetchTopHeadlines({
+    String? category,
+    String? query,
+  }) async {
     final uri = Uri.parse(baseUrl).replace(queryParameters: {
       'country': defaultCountry,
+      if (category != null && category.isNotEmpty) 'category': category,
+      if (query != null && query.isNotEmpty) 'q': query,
       'apiKey': newsApiKey,
     });
 
